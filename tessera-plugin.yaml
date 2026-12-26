@@ -16,7 +16,16 @@ flash_kb: 14
 
 permissions:
   # A tap may switch a light, a switch or a cover, when the tile's "Tap" says so.
-  home_assistant_actions: [homeassistant.toggle]
+  home_assistant_actions: [
+    switch.toggle,
+    input_boolean.toggle,
+    light.toggle,
+    fan.toggle,
+    lock.lock,
+    lock.unlock,
+    cover.open_cover,
+    cover.close_cover
+  ]
 
 tiles:
   - id: status
