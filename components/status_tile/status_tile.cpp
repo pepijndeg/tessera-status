@@ -378,7 +378,17 @@ class StatusTile : public tessera::Tile {
   void on_theme() override { paint_now(); }
 
   void on_tap() override {
-    if (tap_ && entity_[0]) tessera::action("homeassistant.toggle", entity_);
+    if (!tap_ || !entity_[0]) return;
+    const char *service = service_for(entity_, state_text_);
+    if (!service) {
+      ESP_LOGW("status_tile", "No domain-specific service mapped for %s", entity_);
+      return;
+    }
+    const bool sent = tessera::action(service, entity_);
+    ESP_LOGI("status_tile", "Action %s on %s %s", service, entity_, sent ? "sent" : "NOT sent");
+    (void) sent;
+  }
+
   }
 
  private:
